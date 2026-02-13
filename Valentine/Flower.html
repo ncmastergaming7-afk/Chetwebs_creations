@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Blooming Flower with Big Letter</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  background: linear-gradient(#cceeff, #e6fff2);
+  font-family: sans-serif;
+  padding-top: 80px;
+}
+
+/* ================= ENVELOPE ================= */
+
+.envelope-container {
+  position: absolute;
+  top: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 5;
+}
+
+.envelope {
+  width: 320px;
+  height: 180px;
+  background: #f8c8dc;
+  border-radius: 12px;
+  position: relative;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  overflow: hidden;
+}
+
+.letter {
+  position: absolute;
+  width: 92%;
+  height: 260px;
+  background: white;
+  top: 18%;
+  left: 4%;
+  border-radius: 10px;
+  padding: 20px;
+  box-sizing: border-box;
+  transform: translateY(140px);
+  transition: transform 0.6s ease;
+  overflow-y: auto;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.letter.open {
+  transform: translateY(-20px);
+}
+
+.open-btn {
+  margin-top: 15px;
+  padding: 8px 18px;
+  border: none;
+  background: #ff69b4;
+  color: white;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.open-btn:hover {
+  background: #ff1493;
+}
+
+/* ================= MEMORIES BUTTON ================= */
+
+.memories-btn {
+  margin-top: 10px;
+  padding: 8px 18px;
+  border: none;
+  background: #2e7d32;
+  color: white;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.3s;
+  opacity: 0;
+  display: none;
+}
+
+.memories-btn.show {
+  display: inline-block;
+  opacity: 1;
+}
+
+/* ================= FLOWER ================= */
+
+.flower {
+  position: relative;
+  margin-bottom: 120px;
+  transform-origin: bottom center;
+  animation: sway 4s ease-in-out infinite 3.5s;
+}
+
+/* PETALS */
+.petal {
+  position: absolute;
+  width: 70px;
+  height: 130px;
+  background: radial-gradient(circle at 50% 20%, #ffd1dc, #ff69b4);
+  border-radius: 60% 60% 50% 50%;
+  top: -105px;
+  left: -35px;
+  transform-origin: bottom center;
+  opacity: 0;
+}
+
+.petal:nth-child(1) { animation: petal0 0.8s ease forwards; }
+.petal:nth-child(2) { animation: petal45 0.8s ease forwards 0.15s; }
+.petal:nth-child(3) { animation: petal90 0.8s ease forwards 0.3s; }
+.petal:nth-child(4) { animation: petal135 0.8s ease forwards 0.45s; }
+.petal:nth-child(5) { animation: petal180 0.8s ease forwards 0.6s; }
+.petal:nth-child(6) { animation: petal225 0.8s ease forwards 0.75s; }
+.petal:nth-child(7) { animation: petal270 0.8s ease forwards 0.9s; }
+.petal:nth-child(8) { animation: petal315 0.8s ease forwards 1.05s; }
+
+@keyframes petal0 { from { transform: rotate(0deg) scaleY(0); opacity: 0; } to { transform: rotate(0deg) scaleY(1); opacity: 1; } }
+@keyframes petal45 { from { transform: rotate(45deg) scaleY(0); opacity: 0; } to { transform: rotate(45deg) scaleY(1); opacity: 1; } }
+@keyframes petal90 { from { transform: rotate(90deg) scaleY(0); opacity: 0; } to { transform: rotate(90deg) scaleY(1); opacity: 1; } }
+@keyframes petal135 { from { transform: rotate(135deg) scaleY(0); opacity: 0; } to { transform: rotate(135deg) scaleY(1); opacity: 1; } }
+@keyframes petal180 { from { transform: rotate(180deg) scaleY(0); opacity: 0; } to { transform: rotate(180deg) scaleY(1); opacity: 1; } }
+@keyframes petal225 { from { transform: rotate(225deg) scaleY(0); opacity: 0; } to { transform: rotate(225deg) scaleY(1); opacity: 1; } }
+@keyframes petal270 { from { transform: rotate(270deg) scaleY(0); opacity: 0; } to { transform: rotate(270deg) scaleY(1); opacity: 1; } }
+@keyframes petal315 { from { transform: rotate(315deg) scaleY(0); opacity: 0; } to { transform: rotate(315deg) scaleY(1); opacity: 1; } }
+
+.center {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  background: radial-gradient(circle, #ffd700, #ffb300);
+  border-radius: 50%;
+  top: -25px;
+  left: -25px;
+  transform: scale(0);
+  animation: popIn 0.5s ease forwards 1.6s;
+}
+
+@keyframes popIn {
+  0% { transform: scale(0); }
+  80% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.stem {
+  position: absolute;
+  width: 12px;
+  height: 200px;
+  background: linear-gradient(#4caf50, #2e7d32);
+  top: 25px;
+  left: -6px;
+  border-radius: 6px;
+  transform-origin: top;
+  transform: scaleY(0);
+  animation: growStem 0.8s ease forwards 2s;
+}
+
+@keyframes growStem { to { transform: scaleY(1); } }
+
+.leaf {
+  position: absolute;
+  width: 60px;
+  height: 30px;
+  background: #4caf50;
+  border-radius: 60px 0;
+  top: 95px;
+  transform: scale(0);
+  animation: leafGrow 0.5s ease forwards;
+}
+
+.leaf.left { left: -60px; animation-delay: 2.6s; }
+.leaf.right { left: 12px; transform: scaleX(-1) scale(0); animation-delay: 2.8s; }
+
+@keyframes leafGrow { to { transform: scale(1); } }
+
+@keyframes sway {
+  0% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+  100% { transform: rotate(-3deg); }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="envelope-container">
+  <div class="envelope">
+    <div class="letter" id="letter">
+      Your beautiful letter goes here 💌🌸<br><br>
+      This is now bigger and will NOT overlap the top.
+      You can write a long romantic message here.
+    </div>
+  </div>
+
+  <button class="open-btn" id="openBtn" onclick="openLetter()">Open Letter</button>
+  <button class="memories-btn" id="memoriesBtn" onclick="goToMemories()">See Our Memories</button>
+</div>
+
+<div class="flower">
+  <div class="petal"></div>
+  <div class="petal"></div>
+  <div class="petal"></div>
+  <div class="petal"></div>
+  <div class="petal"></div>
+  <div class="petal"></div>
+  <div class="petal"></div>
+  <div class="petal"></div>
+  <div class="center"></div>
+  <div class="stem"></div>
+  <div class="leaf left"></div>
+  <div class="leaf right"></div>
+</div>
+
+<script>
+function openLetter() {
+  const letter = document.getElementById("letter");
+  const btn = document.getElementById("memoriesBtn");
+  const openBtn = document.getElementById("openBtn");
+
+  letter.classList.toggle("open");
+
+  if (letter.classList.contains("open")) {
+    btn.classList.add("show");
+    openBtn.innerText = "Close Letter";
+  } else {
+    btn.classList.remove("show");
+    openBtn.innerText = "Open Letter";
+  }
+}
+
+function goToMemories() {
+  window.location.href = "memories.html";
+}
+</script>
+
+</body>
+</html>

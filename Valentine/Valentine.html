@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Be My Valentine?</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: #fce4ec;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      max-width: 400px;
+      width: 100%;
+    }
+
+    h1 {
+      color: #ff69b4;
+      font-size: 36px;
+      margin-bottom: 40px;
+    }
+
+    .btn {
+      padding: 15px 25px;
+      font-size: 20px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn.yes {
+      background-color: #ff69b4;
+      color: white;
+      margin-right: 30px;
+    }
+
+    .btn.no {
+      background-color: #ff1493;
+      color: white;
+    }
+
+    .btn:hover {
+      opacity: 0.8;
+    }
+
+    .btn.no.small {
+      transform: scale(0.8);
+    }
+
+    .btn.yes.big {
+      transform: scale(1.2);
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Will you be my Valentine?</h1>
+    
+    <div>
+      <button class="btn yes" id="yesBtn" onclick="yesClick()">Yes</button>
+      <button class="btn no" id="noBtn" onclick="noClick()">No</button>
+    </div>
+  </div>
+
+  <script>
+    // Counter for how many times No has been clicked
+    let noClickCount = 0;
+
+    function yesClick() {
+      // Redirect to Flower.html page when Yes is clicked
+      window.location.href = 'Flower.html';
+    }
+
+    function noClick() {
+      // Increase size of Yes button and shrink No button on each No click
+      noClickCount++;
+
+      // Make Yes button bigger on every No click
+      document.getElementById('yesBtn').style.transform = `scale(${1 + noClickCount * 0.2})`;
+
+      // Make No button smaller with each click
+      document.getElementById('noBtn').style.transform = `scale(${1 - noClickCount * 0.1})`;
+    }
+  </script>
+
+</body>
+</html>
